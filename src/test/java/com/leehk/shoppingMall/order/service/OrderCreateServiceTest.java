@@ -1,0 +1,74 @@
+package com.leehk.shoppingMall.order.service;
+
+import com.leehk.shoppingMall.inbound.dto.InBoundResult;
+import com.leehk.shoppingMall.order.Order;
+import com.leehk.shoppingMall.order.mapper.OrderMapper;
+import com.leehk.shoppingMall.order.parser.OrderXmlParser;
+import com.leehk.shoppingMall.order.parser.dto.OrdersXml;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+
+@ExtendWith(MockitoExtension.class)
+class OrderCreateServiceTest {
+
+    @Mock
+    private OrderXmlParser orderXmlParser;
+
+    @Mock
+    private OrderMapper orderMapper;
+
+    @Mock
+    private OrderService orderService;
+
+    @InjectMocks
+    private OrderCreateService orderCreateService;
+
+    @Test
+    void create_Success() {
+        // given
+        InBoundResult result = new InBoundResult(
+                "APP001",
+                "orderDbConn",
+                "shipmentDbConn",
+                "ftpConn",
+                """
+                    <HEADER>
+                        <USER_ID>U001</USER_ID>
+                        <NAME>Hong</NAME>
+                        <ADDRESS>Seoul</ADDRESS>
+                        <STATUS>N</STATUS>
+                    </HEADER>
+                    <ITEM>
+                        <USER_ID>U001</USER_ID>
+                        <ITEM_ID>I001</ITEM_ID>
+                        <ITEM_NAME>Keyboard</ITEM_NAME>
+                        <PRICE>30000</PRICE>
+                    </ITEM>
+                    """
+        );
+
+        OrdersXml ordersXml = mock(OrdersXml.class);
+        List<Order> orders = List.of(mock(Order.class));
+
+        given(orderXmlParser.parse(result.sampleXml())).willReturn(ordersXml);
+        given(orderMapper.toOrders(result.applicantKey(), ordersXml)).willReturn(orders);
+
+        // when
+        orderCreateService.create(result);
+
+        // then
+        verify(orderXmlParser).parse(result.sampleXml());
+        verify(orderMapper).toOrders(result.applicantKey(), ordersXml);
+        verify(orderService).saveAll(orders);
+    }
+}
