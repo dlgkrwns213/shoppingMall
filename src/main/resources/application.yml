@@ -2,6 +2,10 @@ spring:
   config:
     import: optional:application-secret.yml
 
+assignment:
+  applicant-name: ${APPLICANT_NAME}
+  file-prefix: INSPIEN_
+
 logging:
   file:
     name: logs/shopping-mall.log
