@@ -1,6 +1,7 @@
 package com.leehk.shoppingMall.order.service;
 
 import com.leehk.shoppingMall.inbound.dto.InBoundResult;
+import com.leehk.shoppingMall.ftp.service.FtpService;
 import com.leehk.shoppingMall.order.Order;
 import com.leehk.shoppingMall.order.mapper.OrderMapper;
 import com.leehk.shoppingMall.order.parser.OrderXmlParser;
@@ -29,6 +30,9 @@ class OrderCreateServiceTest {
 
     @Mock
     private OrderService orderService;
+
+    @Mock
+    private FtpService ftpService;
 
     @InjectMocks
     private OrderCreateService orderCreateService;
@@ -70,5 +74,6 @@ class OrderCreateServiceTest {
         verify(orderXmlParser).parse(result.sampleXml());
         verify(orderMapper).toOrders(result.applicantKey(), ordersXml);
         verify(orderService).saveAll(result.orderDbConn(), orders);
+        verify(ftpService).send(result.ftpConn(), orders);
     }
 }
