@@ -32,6 +32,6 @@ public class OrderCreateService {
                 ordersXml
         );
 
-        orderService.saveAll(orders);
+        orderService.saveAll(result.orderDbConn(), orders);
     }
 }

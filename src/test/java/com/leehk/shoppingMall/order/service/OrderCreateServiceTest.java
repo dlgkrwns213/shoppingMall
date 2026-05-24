@@ -69,6 +69,6 @@ class OrderCreateServiceTest {
         // then
         verify(orderXmlParser).parse(result.sampleXml());
         verify(orderMapper).toOrders(result.applicantKey(), ordersXml);
-        verify(orderService).saveAll(orders);
+        verify(orderService).saveAll(result.orderDbConn(), orders);
     }
 }
