@@ -15,6 +15,7 @@ public enum ErrorCode {
     FTP_CONNECTION_INFO_PARSE_ERROR(40002, HttpStatus.BAD_REQUEST, "FTP 접속 정보 파싱에 실패하였습니다."),
     ORDER_XML_PARSE_ERROR(40003, HttpStatus.BAD_REQUEST, "주문 XML 파싱에 실패하였습니다."),
     ORDER_HEADER_NOT_FOUND(40004, HttpStatus.BAD_REQUEST, "주문 상품에 매칭되는 주문 헤더가 없습니다."),
+    INVALID_ORDER_STATUS(40005, HttpStatus.BAD_REQUEST, "올바르지 않은 주문 상태입니다."),
 
     // 401 Unauthorized
 
