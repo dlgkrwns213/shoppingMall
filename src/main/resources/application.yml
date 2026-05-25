@@ -3,9 +3,9 @@ spring:
     import: optional:application-secret.yml
 
 assignment:
-  applicant-name: ${APPLICANT_NAME}
-  applicant-phone-number: ${APPLICANT_PHONE_NUMBER}
-  applicant-email: ${APPLICANT_EMAIL}
+  applicant-name: ${app.secret.applicant.name}
+  applicant-phone-number: ${app.secret.applicant.phone-number}
+  applicant-email: ${app.secret.applicant.email}
   file-prefix: INSPIEN_
 
   shipment:
