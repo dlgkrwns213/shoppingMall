@@ -5,8 +5,10 @@ import com.leehk.shoppingMall.global.config.AssignmentProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 @EnableConfigurationProperties({AesProperties.class, AssignmentProperties.class})
 public class ShoppingMallApplication {
 
