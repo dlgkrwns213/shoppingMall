@@ -20,4 +20,14 @@ public class OrderService {
     public List<Order> saveAll(String orderDbConn, List<Order> orders) {
         return orderRepository.saveAll(orderDbConn, orders);
     }
+
+    @MonitoringLog("ORDER_FIND_PENDING")
+    public List<Order> findPendingOrders(String orderDbConn) {
+        return orderRepository.findPendingOrders(orderDbConn);
+    }
+
+    @MonitoringLog("ORDER_STATUS_UPDATE")
+    public void updateStatusLoaded(String orderDbConn, List<Order> orders) {
+        orderRepository.updateStatusLoaded(orderDbConn, orders);
+    }
 }

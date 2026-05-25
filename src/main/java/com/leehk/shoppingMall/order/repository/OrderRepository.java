@@ -7,4 +7,8 @@ import java.util.List;
 public interface OrderRepository {
 
     List<Order> saveAll(String orderDbConn, List<Order> orders);
+
+    List<Order> findPendingOrders(String orderDbConn);
+
+    void updateStatusLoaded(String orderDbConn, List<Order> orders);
 }
