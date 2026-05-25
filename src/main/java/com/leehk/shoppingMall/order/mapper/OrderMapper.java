@@ -1,5 +1,7 @@
 package com.leehk.shoppingMall.order.mapper;
 
+import com.leehk.shoppingMall.global.response.CustomException;
+import com.leehk.shoppingMall.global.response.ErrorCode;
 import com.leehk.shoppingMall.order.Order;
 import com.leehk.shoppingMall.order.parser.dto.OrderHeaderXml;
 import com.leehk.shoppingMall.order.parser.dto.OrderItemXml;
@@ -33,7 +35,7 @@ public class OrderMapper {
         OrderHeaderXml headerXml = headerMap.get(item.userId());
 
         if (headerXml == null) {
-            throw new IllegalArgumentException("ITEM에 매칭되는 HEADER가 없습니다");
+            throw new CustomException(ErrorCode.ORDER_HEADER_NOT_FOUND);
         }
 
         return new Order(

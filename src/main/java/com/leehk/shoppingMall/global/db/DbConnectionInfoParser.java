@@ -1,5 +1,7 @@
 package com.leehk.shoppingMall.global.db;
 
+import com.leehk.shoppingMall.global.response.CustomException;
+import com.leehk.shoppingMall.global.response.ErrorCode;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -19,7 +21,7 @@ public class DbConnectionInfoParser {
                     node.get("password").asText()
             );
         } catch (Exception e) {
-            throw new IllegalArgumentException("DB 접속 정보 파싱 실패", e);
+            throw new CustomException(ErrorCode.DB_CONNECTION_INFO_PARSE_ERROR, e);
         }
     }
 }

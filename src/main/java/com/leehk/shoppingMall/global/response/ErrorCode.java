@@ -10,7 +10,11 @@ public enum ErrorCode {
 
     // 400 Bad Request
 
-    BAD_REQUEST(40100, HttpStatus.BAD_REQUEST, "잘못된 요청입니다."),
+    BAD_REQUEST(40000, HttpStatus.BAD_REQUEST, "잘못된 요청입니다."),
+    DB_CONNECTION_INFO_PARSE_ERROR(40001, HttpStatus.BAD_REQUEST, "DB 접속 정보 파싱에 실패하였습니다."),
+    FTP_CONNECTION_INFO_PARSE_ERROR(40002, HttpStatus.BAD_REQUEST, "FTP 접속 정보 파싱에 실패하였습니다."),
+    ORDER_XML_PARSE_ERROR(40003, HttpStatus.BAD_REQUEST, "주문 XML 파싱에 실패하였습니다."),
+    ORDER_HEADER_NOT_FOUND(40004, HttpStatus.BAD_REQUEST, "주문 상품에 매칭되는 주문 헤더가 없습니다."),
 
     // 401 Unauthorized
 

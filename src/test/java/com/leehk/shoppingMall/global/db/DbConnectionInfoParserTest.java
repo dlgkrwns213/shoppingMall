@@ -1,5 +1,7 @@
 package com.leehk.shoppingMall.global.db;
 
+import com.leehk.shoppingMall.global.response.CustomException;
+import com.leehk.shoppingMall.global.response.ErrorCode;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -36,6 +38,7 @@ class DbConnectionInfoParserTest {
 
         // when & then
         assertThatThrownBy(() -> parser.parse(dbConn))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(CustomException.class)
+                .hasMessage(ErrorCode.DB_CONNECTION_INFO_PARSE_ERROR.getMessage());
     }
 }

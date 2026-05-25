@@ -1,6 +1,8 @@
 package com.leehk.shoppingMall.ftp.parser;
 
 import com.leehk.shoppingMall.ftp.dto.FtpConnectionInfo;
+import com.leehk.shoppingMall.global.response.CustomException;
+import com.leehk.shoppingMall.global.response.ErrorCode;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
@@ -22,7 +24,7 @@ public class FtpConnectionInfoParser {
                     node.has("remoteDir") ? node.get("remoteDir").asText() : "/"
             );
         } catch (Exception e) {
-            throw new IllegalArgumentException("FTP 접속 정보 파싱 실패", e);
+            throw new CustomException(ErrorCode.FTP_CONNECTION_INFO_PARSE_ERROR, e);
         }
     }
 }

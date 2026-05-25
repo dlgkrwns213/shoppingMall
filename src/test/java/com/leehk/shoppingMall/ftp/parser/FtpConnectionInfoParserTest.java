@@ -1,6 +1,8 @@
 package com.leehk.shoppingMall.ftp.parser;
 
 import com.leehk.shoppingMall.ftp.dto.FtpConnectionInfo;
+import com.leehk.shoppingMall.global.response.CustomException;
+import com.leehk.shoppingMall.global.response.ErrorCode;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -60,6 +62,7 @@ class FtpConnectionInfoParserTest {
 
         // when & then
         assertThatThrownBy(() -> parser.parse(ftpConn))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(CustomException.class)
+                .hasMessage(ErrorCode.FTP_CONNECTION_INFO_PARSE_ERROR.getMessage());
     }
 }
