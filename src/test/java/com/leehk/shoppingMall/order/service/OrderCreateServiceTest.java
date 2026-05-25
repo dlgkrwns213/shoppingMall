@@ -2,6 +2,7 @@ package com.leehk.shoppingMall.order.service;
 
 import com.leehk.shoppingMall.inbound.dto.InBoundResult;
 import com.leehk.shoppingMall.ftp.service.FtpService;
+import com.leehk.shoppingMall.inbound.service.InboundService;
 import com.leehk.shoppingMall.order.Order;
 import com.leehk.shoppingMall.order.mapper.OrderMapper;
 import com.leehk.shoppingMall.order.parser.OrderXmlParser;
@@ -14,13 +15,15 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class OrderCreateServiceTest {
+
+    @Mock
+    private InboundService inboundService;
 
     @Mock
     private OrderXmlParser orderXmlParser;
@@ -64,13 +67,15 @@ class OrderCreateServiceTest {
         OrdersXml ordersXml = mock(OrdersXml.class);
         List<Order> orders = List.of(mock(Order.class));
 
+        given(inboundService.execute()).willReturn(result);
         given(orderXmlParser.parse(result.sampleXml())).willReturn(ordersXml);
         given(orderMapper.toOrders(result.applicantKey(), ordersXml)).willReturn(orders);
 
         // when
-        orderCreateService.create(result);
+        orderCreateService.create();
 
         // then
+        verify(inboundService).execute();
         verify(orderXmlParser).parse(result.sampleXml());
         verify(orderMapper).toOrders(result.applicantKey(), ordersXml);
         verify(orderService).saveAll(result.orderDbConn(), orders);
