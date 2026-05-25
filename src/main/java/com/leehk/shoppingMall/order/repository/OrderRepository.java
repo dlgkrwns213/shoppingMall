@@ -1,14 +1,15 @@
 package com.leehk.shoppingMall.order.repository;
 
+import com.leehk.shoppingMall.inbound.dto.DbConnectionResult;
 import com.leehk.shoppingMall.order.Order;
 
 import java.util.List;
 
 public interface OrderRepository {
 
-    List<Order> saveAll(String orderDbConn, List<Order> orders);
+    List<Order> saveAll(DbConnectionResult orderDbConn, List<Order> orders);
 
-    List<Order> findPendingOrders(String orderDbConn);
+    List<Order> findPendingOrders(DbConnectionResult orderDbConn);
 
-    void updateStatusLoaded(String orderDbConn, List<Order> orders);
+    void updateStatusLoaded(DbConnectionResult orderDbConn, List<Order> orders);
 }

@@ -1,5 +1,7 @@
 package com.leehk.shoppingMall.order.service;
 
+import com.leehk.shoppingMall.inbound.dto.DbConnectionResult;
+import com.leehk.shoppingMall.inbound.dto.FtpConnectionResult;
 import com.leehk.shoppingMall.inbound.dto.InBoundResult;
 import com.leehk.shoppingMall.ftp.service.FtpService;
 import com.leehk.shoppingMall.inbound.service.InboundService;
@@ -45,9 +47,9 @@ class OrderCreateServiceTest {
         // given
         InBoundResult result = new InBoundResult(
                 "APP001",
-                "orderDbConn",
-                "shipmentDbConn",
-                "ftpConn",
+                new DbConnectionResult("jdbc:mysql://localhost:3306/order_db", "orderUser", "orderPassword", "ORDER_TB"),
+                new DbConnectionResult("jdbc:mysql://localhost:3306/shipment_db", "shipmentUser", "shipmentPassword", "SHIPMENT_TB"),
+                new FtpConnectionResult("localhost", 21, "ftpUser", "ftpPassword", "/upload"),
                 """
                     <HEADER>
                         <USER_ID>U001</USER_ID>

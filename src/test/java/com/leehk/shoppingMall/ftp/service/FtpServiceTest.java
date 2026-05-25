@@ -4,7 +4,7 @@ import com.leehk.shoppingMall.ftp.client.FtpUploader;
 import com.leehk.shoppingMall.ftp.dto.FtpConnectionInfo;
 import com.leehk.shoppingMall.ftp.generator.FtpFileContentGenerator;
 import com.leehk.shoppingMall.ftp.generator.FtpFileNameGenerator;
-import com.leehk.shoppingMall.ftp.parser.FtpConnectionInfoParser;
+import com.leehk.shoppingMall.inbound.dto.FtpConnectionResult;
 import com.leehk.shoppingMall.order.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,9 +22,6 @@ import static org.mockito.Mockito.verify;
 class FtpServiceTest {
 
     @Mock
-    private FtpConnectionInfoParser ftpConnectionInfoParser;
-
-    @Mock
     private FtpFileContentGenerator ftpFileContentGenerator;
 
     @Mock
@@ -39,7 +36,13 @@ class FtpServiceTest {
     @Test
     void send_Success() {
         // given
-        String ftpConn = "ftpConn";
+        FtpConnectionResult ftpConn = new FtpConnectionResult(
+                "localhost",
+                21,
+                "user",
+                "password",
+                "/upload"
+        );
         List<Order> orders = List.of(mock(Order.class));
         FtpConnectionInfo connectionInfo = new FtpConnectionInfo(
                 "localhost",
@@ -49,7 +52,6 @@ class FtpServiceTest {
                 "/upload"
         );
 
-        given(ftpConnectionInfoParser.parse(ftpConn)).willReturn(connectionInfo);
         given(ftpFileNameGenerator.generate()).willReturn("INSPIEN_HONGILDONG_20260525000000.txt");
         given(ftpFileContentGenerator.generate(orders)).willReturn("content");
 

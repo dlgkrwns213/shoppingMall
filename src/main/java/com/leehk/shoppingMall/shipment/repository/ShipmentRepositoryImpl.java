@@ -1,7 +1,6 @@
 package com.leehk.shoppingMall.shipment.repository;
 
-import com.leehk.shoppingMall.global.db.DbConnectionInfo;
-import com.leehk.shoppingMall.global.db.DbConnectionInfoParser;
+import com.leehk.shoppingMall.inbound.dto.DbConnectionResult;
 import com.leehk.shoppingMall.shipment.Shipment;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -15,13 +14,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ShipmentRepositoryImpl implements ShipmentRepository {
 
-    private final DbConnectionInfoParser dbConnectionInfoParser;
-
     @Override
-    public void saveAll(String shipmentDbConn, List<Shipment> shipments) {
-        DbConnectionInfo connectionInfo =
-                dbConnectionInfoParser.parse(shipmentDbConn);
-
+    public void saveAll(DbConnectionResult shipmentDbConn, List<Shipment> shipments) {
         String sql = """
                 INSERT INTO SHIPMENT_TB (
                     SHIPMENT_ID,
@@ -34,9 +28,9 @@ public class ShipmentRepositoryImpl implements ShipmentRepository {
 
         try (
                 Connection connection = DriverManager.getConnection(
-                        connectionInfo.url(),
-                        connectionInfo.username(),
-                        connectionInfo.password()
+                        shipmentDbConn.url(),
+                        shipmentDbConn.id(),
+                        shipmentDbConn.password()
                 );
                 PreparedStatement statement = connection.prepareStatement(sql)
         ) {

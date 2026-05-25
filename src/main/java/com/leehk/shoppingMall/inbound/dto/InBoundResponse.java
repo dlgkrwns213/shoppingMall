@@ -7,13 +7,13 @@ public record InBoundResponse (
         String applicantKey,
 
         @JsonProperty("ORDER_TB_CONN")
-        String orderTbConn,
+        DbConnResponse orderTbConn,
 
         @JsonProperty("SHIPMENT_TB_CONN")
-        String shipmentTbConn,
+        DbConnResponse shipmentTbConn,
 
         @JsonProperty("FTP_CONN")
-        String ftpConn,
+        FtpConnResponse ftpConn,
 
         @JsonProperty("SAMPLE_DATA")
         String sampleData

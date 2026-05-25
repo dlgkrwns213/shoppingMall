@@ -1,7 +1,6 @@
 package com.leehk.shoppingMall.order.repository;
 
-import com.leehk.shoppingMall.global.db.DbConnectionInfo;
-import com.leehk.shoppingMall.global.db.DbConnectionInfoParser;
+import com.leehk.shoppingMall.inbound.dto.DbConnectionResult;
 import com.leehk.shoppingMall.order.Order;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -17,13 +16,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class OrderRepositoryImpl implements OrderRepository {
 
-    private final DbConnectionInfoParser dbConnectionInfoParser;
-
     @Override
-    public List<Order> saveAll(String orderDbConn, List<Order> orders) {
-        DbConnectionInfo connectionInfo =
-                dbConnectionInfoParser.parse(orderDbConn);
-
+    public List<Order> saveAll(DbConnectionResult orderDbConn, List<Order> orders) {
         String sql = """
                 INSERT INTO ORDER_TB (
                     ORDER_ID,
@@ -40,9 +34,9 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         try (
                 Connection connection = DriverManager.getConnection(
-                        connectionInfo.url(),
-                        connectionInfo.username(),
-                        connectionInfo.password()
+                        orderDbConn.url(),
+                        orderDbConn.id(),
+                        orderDbConn.password()
                 );
                 PreparedStatement statement = connection.prepareStatement(sql)
         ) {
@@ -69,10 +63,7 @@ public class OrderRepositoryImpl implements OrderRepository {
     }
 
     @Override
-    public List<Order> findPendingOrders(String orderDbConn) {
-        DbConnectionInfo connectionInfo =
-                dbConnectionInfoParser.parse(orderDbConn);
-
+    public List<Order> findPendingOrders(DbConnectionResult orderDbConn) {
         String sql = """
             SELECT
                 ORDER_ID,
@@ -90,9 +81,9 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         try (
                 Connection connection = DriverManager.getConnection(
-                        connectionInfo.url(),
-                        connectionInfo.username(),
-                        connectionInfo.password()
+                        orderDbConn.url(),
+                        orderDbConn.id(),
+                        orderDbConn.password()
                 );
                 PreparedStatement statement =
                         connection.prepareStatement(sql)
@@ -126,9 +117,7 @@ public class OrderRepositoryImpl implements OrderRepository {
     }
 
     @Override
-    public void updateStatusLoaded(String orderDbConn, List<Order> orders) {
-        DbConnectionInfo connectionInfo = dbConnectionInfoParser.parse(orderDbConn);
-
+    public void updateStatusLoaded(DbConnectionResult orderDbConn, List<Order> orders) {
         String sql = """
             UPDATE ORDER_TB
             SET STATUS = 'Y'
@@ -138,9 +127,9 @@ public class OrderRepositoryImpl implements OrderRepository {
 
         try (
                 Connection connection = DriverManager.getConnection(
-                        connectionInfo.url(),
-                        connectionInfo.username(),
-                        connectionInfo.password()
+                        orderDbConn.url(),
+                        orderDbConn.id(),
+                        orderDbConn.password()
                 );
                 PreparedStatement statement = connection.prepareStatement(sql)
         ) {

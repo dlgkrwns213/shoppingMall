@@ -4,8 +4,8 @@ import com.leehk.shoppingMall.ftp.client.FtpUploader;
 import com.leehk.shoppingMall.ftp.dto.FtpConnectionInfo;
 import com.leehk.shoppingMall.ftp.generator.FtpFileContentGenerator;
 import com.leehk.shoppingMall.ftp.generator.FtpFileNameGenerator;
-import com.leehk.shoppingMall.ftp.parser.FtpConnectionInfoParser;
 import com.leehk.shoppingMall.global.log.MonitoringLog;
+import com.leehk.shoppingMall.inbound.dto.FtpConnectionResult;
 import com.leehk.shoppingMall.order.Order;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,14 +16,19 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FtpService {
 
-    private final FtpConnectionInfoParser ftpConnectionInfoParser;
     private final FtpFileContentGenerator ftpFileContentGenerator;
     private final FtpFileNameGenerator ftpFileNameGenerator;
     private final FtpUploader ftpUploader;
 
     @MonitoringLog("FTP_SEND")
-    public void send(String ftpConn, List<Order> orders) {
-        FtpConnectionInfo connectionInfo = ftpConnectionInfoParser.parse(ftpConn);
+    public void send(FtpConnectionResult ftpConn, List<Order> orders) {
+        FtpConnectionInfo connectionInfo = new FtpConnectionInfo(
+                ftpConn.url(),
+                ftpConn.port(),
+                ftpConn.id(),
+                ftpConn.password(),
+                ftpConn.path()
+        );
         String fileName = ftpFileNameGenerator.generate();
         String content = ftpFileContentGenerator.generate(orders);
 

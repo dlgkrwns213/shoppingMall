@@ -2,9 +2,9 @@ package com.leehk.shoppingMall.inbound.dto;
 
 public record InBoundResult(
         String applicantKey,
-        String orderDbConn,
-        String shipmentDbConn,
-        String ftpConn,
+        DbConnectionResult orderDbConn,
+        DbConnectionResult shipmentDbConn,
+        FtpConnectionResult ftpConn,
         String sampleXml
 ) {
 }
