@@ -23,10 +23,16 @@ public class ShipmentBatchService {
 
     @MonitoringLog("SHIPMENT_BATCH")
     public void execute(InBoundResult result) {
-        List<Order> pendingOrders = orderService.findPendingOrders(result.orderDbConn());
+        List<Order> pendingOrders;
 
-        if (pendingOrders.isEmpty()) {
-            log.info("[SHIPMENT_BATCH] 배치 대상 주문 없음 applicantKey={}", result.applicantKey());
+        try {
+            pendingOrders = orderService.findPendingOrders(result.orderDbConn());
+        } catch (Exception e) {
+            log.warn(
+                    "[SHIPMENT_BATCH] 미처리 주문 조회 실패 - 배치 종료 applicantKey={}, message={}",
+                    result.applicantKey(),
+                    e.getMessage()
+            );
             return;
         }
 

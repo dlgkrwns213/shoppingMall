@@ -9,43 +9,36 @@ import com.leehk.shoppingMall.order.parser.dto.OrdersXml;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Component
 public class OrderMapper {
 
     public List<Order> toOrders(String applicantKey, OrdersXml ordersXml) {
-        Map<String, OrderHeaderXml> headerMap =
-                ordersXml.headers()
-                        .stream()
-                        .collect(Collectors.toMap(
-                                OrderHeaderXml::userId,
-                                Function.identity()
-                        ));
-
-        return ordersXml.items()
-                .stream()
-                .map(item -> toOrder(applicantKey, headerMap, item))
-                .toList();
-    }
-
-    private Order toOrder(String applicantKey, Map<String, OrderHeaderXml> headerMap, OrderItemXml item) {
-        OrderHeaderXml headerXml = headerMap.get(item.userId());
-
-        if (headerXml == null) {
+        if (ordersXml.getHeaders() == null || ordersXml.getHeaders().isEmpty()) {
             throw new CustomException(ErrorCode.ORDER_HEADER_NOT_FOUND);
         }
 
+        if (ordersXml.getItems() == null || ordersXml.getItems().isEmpty()) {
+            throw new CustomException(ErrorCode.BAD_REQUEST);
+        }
+
+        OrderHeaderXml headerXml = ordersXml.getHeaders().get(0);
+
+        return ordersXml.getItems()
+                .stream()
+                .map(item -> toOrder(applicantKey, headerXml, item))
+                .toList();
+    }
+
+    private Order toOrder(String applicantKey, OrderHeaderXml headerXml, OrderItemXml item) {
         return new Order(
                 applicantKey,
-                item.userId(),
-                item.itemId(),
-                headerXml.name(),
-                headerXml.address(),
-                item.itemName(),
-                String.valueOf(item.price())
+                item.getUserId(),
+                item.getItemId(),
+                headerXml.getName(),
+                headerXml.getAddress(),
+                item.getItemName(),
+                String.valueOf(item.getPrice())
         );
     }
 }

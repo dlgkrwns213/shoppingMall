@@ -1,20 +1,26 @@
 package com.leehk.shoppingMall.order.parser.dto;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-public record OrderHeaderXml(
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class OrderHeaderXml {
 
-        @JacksonXmlProperty(localName = "USER_ID")
-        String userId,
+    @JacksonXmlProperty(localName = "USER_ID")
+    private String userId;
 
-        @JacksonXmlProperty(localName = "NAME")
-        String name,
+    @JacksonXmlProperty(localName = "NAME")
+    private String name;
 
-        @JacksonXmlProperty(localName = "ADDRESS")
-        String address,
+    @JacksonXmlProperty(localName = "ADDRESS")
+    private String address;
 
-        @JacksonXmlProperty(localName = "STATUS")
-        String status
-
-) {
+    @JacksonXmlProperty(localName = "STATUS")
+    private String status;
 }

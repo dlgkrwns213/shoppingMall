@@ -45,32 +45,34 @@ class OrderCreateServiceTest {
     @Test
     void create_Success() {
         // given
+        String sampleXml = """
+                <HEADER>
+                    <USER_ID>U001</USER_ID>
+                    <NAME>Hong</NAME>
+                    <ADDRESS>Seoul</ADDRESS>
+                    <STATUS>N</STATUS>
+                </HEADER>
+                <ITEM>
+                    <USER_ID>U001</USER_ID>
+                    <ITEM_ID>I001</ITEM_ID>
+                    <ITEM_NAME>Keyboard</ITEM_NAME>
+                    <PRICE>30000</PRICE>
+                </ITEM>
+                """;
+
         InBoundResult result = new InBoundResult(
                 "APP001",
                 new DbConnectionResult("jdbc:mysql://localhost:3306/order_db", "orderUser", "orderPassword", "ORDER_TB"),
                 new DbConnectionResult("jdbc:mysql://localhost:3306/shipment_db", "shipmentUser", "shipmentPassword", "SHIPMENT_TB"),
                 new FtpConnectionResult("localhost", 21, "ftpUser", "ftpPassword", "/upload"),
-                """
-                    <HEADER>
-                        <USER_ID>U001</USER_ID>
-                        <NAME>Hong</NAME>
-                        <ADDRESS>Seoul</ADDRESS>
-                        <STATUS>N</STATUS>
-                    </HEADER>
-                    <ITEM>
-                        <USER_ID>U001</USER_ID>
-                        <ITEM_ID>I001</ITEM_ID>
-                        <ITEM_NAME>Keyboard</ITEM_NAME>
-                        <PRICE>30000</PRICE>
-                    </ITEM>
-                    """
+                sampleXml
         );
 
         OrdersXml ordersXml = mock(OrdersXml.class);
         List<Order> orders = List.of(mock(Order.class));
 
         given(inboundService.execute()).willReturn(result);
-        given(orderXmlParser.parse(result.sampleXml())).willReturn(ordersXml);
+        given(orderXmlParser.parse(sampleXml)).willReturn(ordersXml);
         given(orderMapper.toOrders(result.applicantKey(), ordersXml)).willReturn(orders);
 
         // when

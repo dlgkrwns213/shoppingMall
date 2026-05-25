@@ -28,9 +28,9 @@ class OrderXmlParserTest {
 
         OrdersXml result = parser.parse(xml);
 
-        assertThat(result.headers()).hasSize(1);
-        assertThat(result.items()).hasSize(1);
-        assertThat(result.headers().get(0).userId()).isEqualTo("U001");
-        assertThat(result.items().get(0).itemName()).isEqualTo("키보드");
+        assertThat(result.getHeaders()).hasSize(1);
+        assertThat(result.getItems()).hasSize(1);
+        assertThat(result.getHeaders().get(0).getUserId()).isEqualTo("U001");
+        assertThat(result.getItems().get(0).getItemName()).isEqualTo("키보드");
     }
 }
