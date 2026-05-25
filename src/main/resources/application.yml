@@ -4,6 +4,8 @@ spring:
 
 assignment:
   applicant-name: ${APPLICANT_NAME}
+  applicant-phone-number: ${APPLICANT_PHONE_NUMBER}
+  applicant-email: ${APPLICANT_EMAIL}
   file-prefix: INSPIEN_
 
 logging:

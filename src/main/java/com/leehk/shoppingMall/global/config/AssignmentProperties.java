@@ -11,5 +11,9 @@ public class AssignmentProperties {
 
     private String applicantName;
 
+    private String applicantPhoneNumber;
+
+    private String applicantEmail;
+
     private String filePrefix;
 }

@@ -1,5 +1,6 @@
 package com.leehk.shoppingMall.inbound.service;
 
+import com.leehk.shoppingMall.global.config.AssignmentProperties;
 import com.leehk.shoppingMall.global.log.MonitoringLog;
 import com.leehk.shoppingMall.inbound.client.InBoundClient;
 import com.leehk.shoppingMall.inbound.dto.InBoundRequest;
@@ -16,11 +17,18 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class InboundService {
 
+    private final AssignmentProperties assignmentProperties;
     private final InBoundClient inBoundClient;
     private final AesDecryptor aesDecryptor;
 
     @MonitoringLog("INBOUND_PREPARE")
-    public InBoundResult execute(InBoundRequest request) {
+    public InBoundResult execute() {
+        InBoundRequest request = new InBoundRequest(
+                assignmentProperties.getApplicantName(),
+                assignmentProperties.getApplicantPhoneNumber(),
+                assignmentProperties.getApplicantEmail()
+        );
+
         InBoundResponse response = inBoundClient.request(request);
 
         String orderDbConn = aesDecryptor.decrypt(response.orderTbConn());
