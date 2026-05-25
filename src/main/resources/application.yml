@@ -8,6 +8,9 @@ assignment:
   applicant-email: ${APPLICANT_EMAIL}
   file-prefix: INSPIEN_
 
+  shipment:
+    batch-cron: "0 */5 * * * *"
+
 logging:
   file:
     name: logs/shopping-mall.log
