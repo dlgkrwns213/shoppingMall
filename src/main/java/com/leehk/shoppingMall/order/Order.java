@@ -66,6 +66,32 @@ public class Order {
         this.status = "N";
     }
 
+    public static Order fromDb(
+            String orderId,
+            String applicantKey,
+            String userId,
+            String itemId,
+            String name,
+            String address,
+            String itemName,
+            String price,
+            String status
+    ) {
+        Order order = new Order();
+
+        order.orderId = orderId;
+        order.applicantKey = applicantKey;
+        order.userId = userId;
+        order.itemId = itemId;
+        order.name = name;
+        order.address = address;
+        order.itemName = itemName;
+        order.price = price;
+        order.status = status;
+
+        return order;
+    }
+
     private String makeOrderId() {
         int randomInteger = ThreadLocalRandom.current().nextInt(26000);
 
@@ -73,5 +99,13 @@ public class Order {
         int number = randomInteger % 1000;
 
         return "%c%03d".formatted(prefix, number);
+    }
+
+    public void load() {
+        if (!this.status.equals("N")) {
+            throw new CustomException(ErrorCode.INVALID_ORDER_STATUS);
+        }
+
+        this.status = "Y";
     }
 }
